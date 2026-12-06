@@ -20,12 +20,11 @@ Overall accuracy 79.1%, macro F1 0.777, ROC AUC 0.991 / 0.906 / 0.867.
   inference code. Open it or use the live link; it needs no server and no internet.
 - `prep.py`, `netdef.py` — dataset preparation (download, grayscale 128x128, stratified 70/15/15
   split) and the network definition.
-- `metrics.json` — the full evaluation: accuracy, confusion matrix, per-class precision/recall/F1,
-  ROC points and the training curve.
+- `train.py`, `export.py` — training (PyTorch, CPU) and evaluation / weight export.
 
-The training script, the exported float32 weights, the dashboard source files and the written
-report are delivered with the project as a zip (`chest-xray-ai-project.zip`); they are too large
-for GitHub's web upload from the machine that published this repo.
+The exported weights, the dashboard source files, the evaluation JSON and the written report are
+delivered with the project as a zip (`chest-xray-ai-project.zip`); they are too large for GitHub's
+web upload from the machine that published this repo.
 
 ## How the model runs in the browser
 PyTorch weights are folded (batch-norm merged into the convolutions) and exported, and the
