@@ -2,79 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Try the chest X-ray classifier on one or several images at once, in the browser, with confidence scores and attention maps.">
-<title data-i18n="demo_title">جرّب الموديل بنفسك</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230f766e'/%3E%3Cpath d='M12 5v6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M9.5 8.5C7.5 9.5 6 11.6 6 14a6 6 0 0 0 12 0c0-2.4-1.5-4.5-3.5-5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/site.css">
+<title>Chest X-ray</title>
+<link rel="canonical" href="index.html">
+<meta http-equiv="refresh" content="0; url=index.html">
+<script>location.replace("index.html" + location.search + location.hash);</script>
 </head>
-<body>
-<nav class="nav">
-  <div class="nav-in">
-    <a class="nav-brand" href="index.html">
-      <span class="logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v8"/><path d="M9.5 7.5C7 8.5 5 11 5 14a7 7 0 0 0 14 0c0-3-2-5.5-4.5-6.5"/></svg></span>
-      <span data-i18n="brand">تشخيص أشعة الصدر</span>
-    </a>
-    <div class="nav-links">
-      <a href="index.html" data-i18n="nav_home">الرئيسية</a>
-      <a href="demo.html" class="active" data-i18n="nav_demo">جرّب الموديل</a>
-      <a href="model.html" data-i18n="nav_model">طريقة العمل</a>
-      <a href="results.html" data-i18n="nav_results">النتائج</a>
-    </div>
-    <button class="langbtn" id="langBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg><span id="langLabel">English</span></button>
-  </div>
-</nav>
-
-<div class="wrap">
-  <section class="hero" style="padding-bottom:0">
-    <h1 data-i18n="demo_title">جرّب الموديل بنفسك</h1>
-    <p class="lede" data-i18n="demo_lede">ارفع صورة واحدة أو عدة صور مع بعض. كل صورة بتتحلل لوحدها، والنتيجة بتظهر مع نسبة الثقة وخريطة الانتباه. الموديل بيشتغل جوه المتصفح، مفيش صور بتطلع من جهازك.</p>
-  </section>
-
-  <section class="card" style="margin-top:22px">
-    <h2><span class="dot"></span><span data-i18n="up_title">رفع الصور</span></h2>
-    <div class="drop multi" id="drop">
-      <div>
-        <div class="big"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg></div>
-        <p><b data-i18n="dropHint">اسحب صور الأشعة هنا أو اضغط للاختيار</b></p>
-        <p class="muted" data-i18n="dropSub">JPG أو PNG · يمكن اختيار أكثر من صورة مع بعض</p>
-      </div>
-    </div>
-    <input type="file" id="file" accept="image/*" multiple hidden>
-    <div class="queuebar">
-      <span class="count" id="queueCount"></span>
-      <button class="mini" id="clearBtn" data-i18n="clear">مسح الكل</button>
-    </div>
-    <p class="muted" style="margin:16px 0 6px" data-i18n="samplesTitle">أو اضغط على صورة من مجموعة الاختبار لإضافتها:</p>
-    <div class="samples" id="samples"></div>
-    <p class="muted" style="margin:10px 0 0;font-size:12.5px" data-i18n="demo_note">الأمثلة اللي من مجموعة الاختبار بتظهر كمان التشخيص الحقيقي للتأكد من النتيجة.</p>
-    <p class="credit" data-credit style="margin:12px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted);border-top:1px solid var(--line);padding-top:10px"></p>
-  </section>
-
-  <div id="empty" class="card" style="margin-top:18px;text-align:center;padding:34px 20px">
-    <p style="margin:0;font-weight:700" data-i18n="noImage">لسه مفيش صورة</p>
-    <p class="muted" style="margin:6px 0 0" data-i18n="noImageSub">ارفع صورة أشعة وهتظهر النتيجة هنا</p>
-  </div>
-  <div class="qgrid" id="queue"></div>
-
-  <div class="disclaim" data-i18n="foot2">أداة تعليمية لعرض المشروع، مش جهاز طبي ومش بديل عن تشخيص الطبيب.</div>
-
-  <footer>
-    <p data-i18n="foot1">مشروع مادة CCS · كلية الذكاء الاصطناعي، جامعة الدلتا للعلوم والتكنولوجيا</p>
-    <div class="footlinks">
-      <a href="index.html" data-i18n="nav_home">الرئيسية</a>
-      <a href="model.html" data-i18n="nav_model">طريقة العمل</a>
-      <a href="results.html" data-i18n="nav_results">النتائج</a>
-    </div>
-  </footer>
-</div>
-
-<script src="assets/js/model-data.js"></script>
-<script src="assets/js/gallery-data.js"></script>
-<script src="assets/js/metrics-data.js"></script>
-<script src="assets/js/infer.js"></script>
-<script src="assets/js/site.js"></script>
-<script src="assets/js/demo.js"></script>
-</body>
+<body></body>
 </html>
