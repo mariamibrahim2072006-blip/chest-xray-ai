@@ -91,7 +91,7 @@
       e.verdict.textContent = SITE.t("errImg"); e.chip.style.visibility = "hidden"; return;
     }
     e.verdict.textContent = SITE.cname(it.cls);
-    e.conf.textContent = SITE.t("conf") + " " + (it.p[it.cls] * 100).toFixed(1) + "% · " + SITE.t("timeLbl") + " " + (it.ms / 1000).toFixed(2) + "s";
+    e.conf.innerHTML = SITE.t("conf") + " " + (it.p[it.cls] * 100).toFixed(1) + "%<br><span style=\"font-size:11.5px\" dir=\"ltr\">" + (it.ms / 1000).toFixed(2) + " s</span>";
     e.chip.style.visibility = "visible";
     e.chip.className = "chip " + (it.cls === 0 ? "ok" : "bad");
     e.chip.textContent = SITE.t(it.cls === 0 ? "normal" : "flagged");
@@ -111,8 +111,8 @@
   function updateCounts() {
     var done = items.filter(function (i) { return i.status === "done"; });
     var abn = done.filter(function (i) { return i.cls !== 0; }).length;
-    var txt = SITE.fmt(items.length) + " " + SITE.t("count");
-    if (done.length) txt += " · " + SITE.fmt(done.length) + " " + SITE.t("analysed") + " · " + SITE.fmt(abn) + " " + SITE.t("flagged");
+    var txt = SITE.t("count") + ": " + SITE.fmt(items.length);
+    if (done.length) txt += " · " + SITE.t("analysed") + ": " + SITE.fmt(done.length) + " · " + SITE.t("flagged") + ": " + SITE.fmt(abn);
     document.getElementById("queueCount").textContent = txt;
     document.getElementById("empty").style.display = items.length ? "none" : "block";
   }

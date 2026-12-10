@@ -8,7 +8,7 @@
     $("mF1").textContent = SITE.pct(M.macro_f1);
     $("mTest").textContent = SITE.fmt(M.n_test);
     var aucs = M.roc.map(function (r) { return r.auc; });
-    $("mAuc").textContent = (Math.min.apply(null, aucs) * 100).toFixed(1) + "–" + (Math.max.apply(null, aucs) * 100).toFixed(1) + "%";
+    $("mAuc").textContent = "AUC " + Math.min.apply(null, aucs).toFixed(3) + "–" + Math.max.apply(null, aucs).toFixed(3);
   }
 
   function renderCM() {
@@ -116,7 +116,7 @@
     var rows = (RUN.fields || []).map(function (f) {
       return "<p><b>" + f[li] + ":</b> " + f[2] + "</p>";
     }).join("");
-    $("runbox").innerHTML = "<h3>" + SITE.t("run_title") + "</h3>" + rows;
+    $("runbox").innerHTML = rows;
   }
 
   function render() {

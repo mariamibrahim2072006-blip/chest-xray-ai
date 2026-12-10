@@ -97,7 +97,7 @@
       '<div class="stat"><b>' + esc(f.total) + '</b><span>' + T("f_total") + '</span></div>' +
       '<div class="stat"><b>' + esc(f.classes) + '</b><span>' + T("f_classes") + '</span></div>' +
       '<div class="stat"><b>' + esc(f.patients) + '</b><span>' + T("f_patients") + '</span></div>' +
-      '<div class="stat"><b>' + esc(f.splitsum) + '</b><span>' + T("f_split") + '</span></div>';
+      '<div class="stat"><b style="direction:ltr;unicode-bidi:isolate">' + esc(f.splitsum) + '</b><span>' + T("f_split") + '</span></div>';
     steps($("dataBody"), [T("d1"), T("d2"), T("d3")]);
     steps($("splitBody"), [T("s1"), T("s2"), T("s3")]);
     steps($("preBody"), [T("p1"), T("p2"), T("p3")]);

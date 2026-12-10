@@ -37,7 +37,7 @@
       dropSub: "JPG أو PNG · يمكن اختيار أكثر من صورة مع بعض",
       samplesTitle: "أو اضغط على صورة من مجموعة الاختبار لإضافتها:",
       clear: "مسح الكل", count: "عدد الصور", analysed: "تم تحليلها",
-      flagged: "اتصنّفت كالتهاب رئوي", normal: "اتصنّفت سليمة",
+      flagged: "التهاب رئوي", normal: "سليمة",
       analysing: "جاري التحليل...",
       conf: "الثقة", trueLbl: "الحقيقي", predLbl: "التوقع", correct: "صح", wrong: "غلط",
       camIn: "الصورة بعد المعالجة", camOut: "خريطة الانتباه (CAM)",
@@ -61,7 +61,7 @@
       results_title: "النتائج والتقييم",
       results_lede: "كل رقم في الصفحة دي جه من تشغيل حقيقي على مجموعة اختبار منفصلة، موثّق في صندوق التشغيل أسفل الصفحة.",
       cm_title: "مصفوفة الالتباس", cm_note: "الصفوف = التشخيص الحقيقي، الأعمدة = توقع الموديل.",
-      pc_title: "الدقة لكل فئة", macroF1: "متوسط F1", accLbl: "الدقة الكلية",
+      pc_title: "الدقة لكل فئة", pc_detail: "تفصيل المقاييس لكل فئة", macroF1: "متوسط F1", accLbl: "الدقة الكلية",
       roc_title: "منحنى ROC (فئة مقابل الباقي)", roc_hint: "كل منحنى بيوضح قدرة الموديل على تمييز فئة واحدة عن الفئتين التانيتين.",
       curve_title: "منحنى التدريب", legTrain: "خسارة التدريب", legVal: "دقة التحقق",
       gal_title: "أمثلة من مجموعة الاختبار", gal_hint: "اضغط على أي صورة تشوف خريطة الانتباه بتاعتها (Grad-CAM).",
@@ -99,7 +99,7 @@
       dropSub: "JPG or PNG · you can select several images at once",
       samplesTitle: "Or click a test-set image to add it:",
       clear: "Clear all", count: "Images", analysed: "analysed",
-      flagged: "classified as pneumonia", normal: "classified as normal",
+      flagged: "pneumonia", normal: "normal",
       analysing: "Analysing...",
       conf: "confidence", trueLbl: "true", predLbl: "predicted", correct: "correct", wrong: "wrong",
       camIn: "Processed input", camOut: "Attention map (CAM)",
@@ -121,7 +121,7 @@
       results_title: "Results and evaluation",
       results_lede: "Every number on this page comes from a real run on a held-out test set, recorded in the run box at the bottom of the page.",
       cm_title: "Confusion matrix", cm_note: "Rows are the true diagnosis, columns are the model's prediction.",
-      pc_title: "Per-class scores", macroF1: "Macro F1", accLbl: "Overall accuracy",
+      pc_title: "Per-class scores", pc_detail: "Per-class metrics", macroF1: "Macro F1", accLbl: "Overall accuracy",
       roc_title: "ROC curves (one class vs the rest)", roc_hint: "Each curve shows how well the model separates one class from the other two.",
       curve_title: "Training curve", legTrain: "Training loss", legVal: "Validation accuracy",
       gal_title: "Examples from the test set", gal_hint: "Click an image to see its Grad-CAM attention map.",
@@ -135,7 +135,7 @@
   var listeners = [];
   function t(k) { return (I18N[lang] && I18N[lang][k]) || k; }
   function cname(i) { return CLASSNAME[lang][CLS[i]]; }
-  function fmt(n) { return Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-US"); }
+  function fmt(n) { return Number(n).toLocaleString("en-US"); }
   function pct(v, d) { return (v * 100).toFixed(d === undefined ? 1 : d) + "%"; }
   function apply() {
     document.documentElement.lang = lang;
