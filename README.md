@@ -5,9 +5,8 @@ bilingual Arabic + English site whose model runs entirely in the browser.
 
 **Live site: https://mariamibrahim2072006-blip.github.io/chest-xray-ai/**
 
-Pages: `index.html` (overview), `demo.html` (try the model on one or several images),
-`model.html` (dataset, splitting, preprocessing, architecture, training, in-browser inference),
-`results.html` (evaluation).
+Pages: `index.html` (the tool), `results.html` (evaluation and model comparison),
+`model.html` (specification), `credits.html` (image source and licence, also in `CREDITS.md`).
 
 ## Results — run `ccs_v2`, measured on a held-out test set
 
@@ -66,6 +65,37 @@ scores 78.0% on the same 673 images.
 
 If you reuse this repository, keep the attribution above with the images.
 
+## Model comparison (added Dec 2026)
+
+Three architectures, identical protocol: patient-level split (3121/673/673), 12 epochs, the
+augmentation in `training_train.py`, seed 42, evaluated on the same 673 test images.
+
+| run | parameters | accuracy | macro F1 |
+|---|---|---|---|
+| `base_small` | 23,376 | 74.44% | 0.7389 |
+| `ccs_v2r` | 347,448 | 80.39% | 0.7979 |
+| `deep6` | 624,024 | 77.71% | 0.7727 |
+
+Reproduce (each run is resumable; the second argument is the split, the third the epoch count):
+
+```
+python3 training_prep.py                     # cache + splits (run once per shard, see START)
+CH=16,32,64                     python3 training_train.py base_small patient 12 100000
+CH=24,48,96,128,160             python3 training_train.py ccs_v2r    patient 12 100000
+CH=24,48,96,128,160,192         python3 training_train.py deep6      patient 12 100000
+python3 training_export.py <run-name>        # per-run metrics, int8 export, gallery
+```
+
+Confusion matrices for all three runs are on the results page.
+
+### Confidence threshold
+
+The threshold is chosen on the validation split: the lowest threshold at which the shipped int8
+model is at least 90% accurate on the images it answers. That gives **0.70**.
+On the 673 test images the model then answers **473** of them (70.3%) at **86.3%** accuracy and
+declines **200** (29.7%). Measured with the exact int8 weights in `assets/js/model-data.js`.
+
+
 ## Training
 
 - 347,451 parameters, 5 conv blocks (24/48/96/128/160 channels), input 128x128 grayscale.
@@ -84,6 +114,7 @@ If you reuse this repository, keep the attribution above with the images.
 - `assets/js/gallery-data.js` — test-set examples with their attention maps (generated).
 - `assets/js/infer.js` — the forward pass and CAM in plain JavaScript.
 - `assets/js/site.js`, `demo.js`, `results.js`, `model.js` — page logic and translations.
+- `assets/js/compare-data.js` — the three comparison runs and the confidence threshold.
 - `training_prep.py` — dataset download/cache, letterbox preprocessing, patient-level split.
 - `training_netdef.py` — the network.
 - `training_train.py` — resumable training (augmentation, cosine schedule, best-checkpoint selection).
