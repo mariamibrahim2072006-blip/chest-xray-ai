@@ -119,8 +119,18 @@
     $("runbox").innerHTML = rows;
   }
 
+  function renderReadNote() {
+    var el = document.querySelector('[data-i18n="read_body"]');
+    if (!el || !M.int8) return;
+    el.textContent = SITE.t("read_body")
+      .replace("{{acc}}", SITE.pct(M.accuracy))
+      .replace("{{i8}}", SITE.pct(M.int8.accuracy))
+      .replace("{{n}}", SITE.fmt(M.n_test));
+  }
+
   function render() {
     if (!M) return;
+    renderReadNote();
     renderStats(); renderCM(); renderPerClass(); renderROC(); renderCurve(); renderGallery(); renderRun();
   }
   SITE.onLang(render);
