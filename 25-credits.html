@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Image source and licence for the chest X-ray dataset used on this site.">
+<title data-i18n="credits_title">مصدر الصور والترخيص</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230f6f68'/%3E%3Cpath d='M12 5v6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M9.5 8.5C7.5 9.5 6 11.6 6 14a6 6 0 0 0 12 0c0-2.4-1.5-4.5-3.5-5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .credit-body{font-size:13.5px;line-height:1.75;max-width:70ch;margin:0 0 18px}
+  .credit-body a{color:var(--accent-2)}
+  .credit-body[dir="ltr"]{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+  .credit-sec{margin-top:26px}
+  .credit-sec>h2{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+  html[dir="rtl"] .credit-sec>h2{letter-spacing:0;font-size:12px}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="index.html">
+      <span class="mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M9.5 7.5C7 8.5 5 11 5 14a7 7 0 0 0 14 0c0-3-2-5.5-4.5-6.5"/></svg></span>
+      <span data-i18n="brand">أشعة الصدر</span>
+    </a>
+    <nav class="tabs">
+      <a href="index.html" data-i18n="nav_tool">الأداة</a>
+      <a href="results.html" data-i18n="nav_results">النتائج</a>
+      <a href="model.html" data-i18n="nav_model">الموديل</a>
+    </nav>
+    <button class="lang" id="langBtn"><span id="langLabel">English</span></button>
+  </div>
+</header>
+
+<main class="page">
+  <h1 data-i18n="credits_title">مصدر الصور والترخيص</h1>
+
+  <div class="credit-sec">
+    <h2>العربية</h2>
+    <p class="credit-body">الصور من داتا سيت Chest X-Ray Images (Pneumonia) لـ Kermany وزملائه، منشورة على Mendeley Data برقم DOI <a href="https://doi.org/10.17632/rscbjbr9sj.3" target="_blank" rel="noopener">10.17632/rscbjbr9sj.3</a> وبرخصة CC BY 4.0، عن طريق النسخة المتوازنة ثلاثية الفئات <a href="https://huggingface.co/datasets/opencampus/chest-xray-pneumonia-3class-balanced" target="_blank" rel="noopener">opencampus/chest-xray-pneumonia-3class-balanced</a> (برضه CC BY 4.0). الصور اتعدلت هنا: تحويل لرمادي، قص وتكبير إلى 128×128، وخريطة انتباه (CAM) متحسبة على الصورة.</p>
+  </div>
+
+  <div class="credit-sec">
+    <h2>English</h2>
+    <p class="credit-body" dir="ltr">The images come from the Chest X-Ray Images (Pneumonia) dataset by Kermany et al., published on Mendeley Data under DOI <a href="https://doi.org/10.17632/rscbjbr9sj.3" target="_blank" rel="noopener">10.17632/rscbjbr9sj.3</a> with a CC BY 4.0 licence, via the balanced three-class copy <a href="https://huggingface.co/datasets/opencampus/chest-xray-pneumonia-3class-balanced" target="_blank" rel="noopener">opencampus/chest-xray-pneumonia-3class-balanced</a> (also CC BY 4.0). The images are adapted here: converted to grayscale, letterboxed to 128×128, with a CAM attention map computed over them.</p>
+  </div>
+
+  <div class="foot">
+    <p><a href="index.html" data-i18n="nav_tool">الأداة</a></p>
+    <p data-i18n="notice">مشروع تعليمي، مش جهاز طبي ومش بديل عن تشخيص الطبيب.</p>
+  </div>
+</main>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
