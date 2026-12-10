@@ -1,4 +1,4 @@
-/* Demo page: upload one or many images, classify each one in the browser. */
+/* Tool page: classify one or several X-rays in the browser. */
 (function () {
   var RT = window.__RUNTIME, MODEL = window.__MODEL, GALLERY = window.__GALLERY || [];
   var items = [], seq = 0, busy = false;
@@ -41,89 +41,88 @@
     x2.globalAlpha = 0.45; x2.imageSmoothingEnabled = true; x2.drawImage(g.canvas, 0, 0); x2.globalAlpha = 1;
   }
 
-  function el(tag, cls, html) {
+  function el(tag, cls) {
     var d = document.createElement(tag);
     if (cls) d.className = cls;
-    if (html !== undefined) d.innerHTML = html;
     return d;
   }
 
   function card(it) {
-    var c = el("div", "qcard");
+    var c = el("article", "case");
     c.setAttribute("data-id", it.id);
-    var head = el("div", "qhead");
-    var thumb = el("img"); thumb.src = it.url; thumb.alt = "chest x-ray";
-    var meta = el("div", "meta");
-    var name = el("p", "fname"); name.textContent = it.name;
-    var verdict = el("p", "verdict"); verdict.textContent = SITE.t("analysing");
-    var conf = el("p", "conf"); conf.textContent = "";
-    meta.appendChild(name); meta.appendChild(verdict); meta.appendChild(conf);
-    var chip = el("span", "chip"); chip.style.visibility = "hidden";
-    head.appendChild(thumb); head.appendChild(meta); head.appendChild(chip);
-    c.appendChild(head);
+
+    var thumb = el("img", "thumb"); thumb.src = it.url; thumb.alt = "";
+
+    var main = el("div", "case-main");
+    var cls = el("p", "cls"); cls.textContent = SITE.t("analysing");
+    var meta = el("p", "meta");
     var bars = el("div", "bars");
-    var cam = el("div", "camrow");
-    var f1 = el("figure"), c1 = el("canvas"), cap1 = el("figcaption");
-    c1.width = 128; c1.height = 128; cap1.textContent = SITE.t("camIn");
-    f1.appendChild(c1); f1.appendChild(cap1);
-    var f2 = el("figure"), c2 = el("canvas"), cap2 = el("figcaption");
-    c2.width = 128; c2.height = 128; cap2.textContent = SITE.t("camOut");
-    f2.appendChild(c2); f2.appendChild(cap2);
-    cam.appendChild(f1); cam.appendChild(f2);
-    var tools = el("div", "tools");
-    var rm = el("button", "mini"); rm.textContent = SITE.t("remove");
+    main.appendChild(cls); main.appendChild(meta); main.appendChild(bars);
+
+    var cams = el("div", "cams");
+    var f1 = el("figure"), c1 = el("canvas");
+    c1.width = 128; c1.height = 128;
+    f1.appendChild(c1);
+    var f2 = el("figure"), c2 = el("canvas"), cap = el("figcaption");
+    c2.width = 128; c2.height = 128; cap.textContent = SITE.t("cam_lbl");
+    f2.appendChild(c2); f2.appendChild(cap);
+    cams.appendChild(f1); cams.appendChild(f2);
+
+    var rm = el("button", "rm");
+    rm.innerHTML = "&times;";
+    rm.title = SITE.t("remove");
+    rm.setAttribute("aria-label", SITE.t("remove"));
     rm.addEventListener("click", function () { removeItem(it.id); });
-    tools.appendChild(rm);
-    c.appendChild(bars); c.appendChild(cam); c.appendChild(tools);
-    it.el = { card: c, verdict: verdict, conf: conf, chip: chip, bars: bars, cam: cam, cvIn: c1, cvOut: c2, cap1: cap1, cap2: cap2 };
+
+    c.appendChild(thumb); c.appendChild(main); c.appendChild(cams); c.appendChild(rm);
+    it.el = { card: c, cls: cls, meta: meta, bars: bars, cams: cams, cvIn: c1, cvOut: c2, cap: cap };
     return c;
   }
 
   function paint(it) {
     if (!it.el) return;
     var e = it.el;
-    e.cap1.textContent = SITE.t("camIn"); e.cap2.textContent = SITE.t("camOut");
-    if (it.status === "pending") {
-      e.verdict.textContent = SITE.t("analysing"); e.conf.textContent = ""; e.chip.style.visibility = "hidden";
+    e.cap.textContent = SITE.t("cam_lbl");
+    e.card.querySelector(".rm").title = SITE.t("remove");
+    if (it.status !== "done") {
+      e.cls.className = "cls";
+      e.cls.textContent = it.status === "error" ? SITE.t("errImg") : SITE.t("analysing");
+      e.meta.textContent = "";
+      e.bars.innerHTML = "";
+      e.cams.style.display = "none";
       return;
     }
-    if (it.status === "error") {
-      e.verdict.textContent = SITE.t("errImg"); e.chip.style.visibility = "hidden"; return;
-    }
-    e.verdict.textContent = SITE.cname(it.cls);
-    e.conf.innerHTML = SITE.t("conf") + " " + (it.p[it.cls] * 100).toFixed(1) + "%<br><span style=\"font-size:11.5px\" dir=\"ltr\">" + (it.ms / 1000).toFixed(2) + " s</span>";
-    e.chip.style.visibility = "visible";
-    e.chip.className = "chip " + (it.cls === 0 ? "ok" : "bad");
-    e.chip.textContent = SITE.t(it.cls === 0 ? "normal" : "flagged");
+    e.cams.style.display = "";
+    var thr = (window.__COMPARE && window.__COMPARE.uncertain) ? window.__COMPARE.uncertain.threshold : 0;
+    var low = thr > 0 && it.p[it.cls] < thr;
+    e.cls.className = "cls " + (low ? "warn" : (it.cls === 0 ? "ok" : "flag"));
+    e.cls.textContent = low ? SITE.t("uncertain") : SITE.cname(it.cls);
+    e.meta.innerHTML = '<span class="v">' + (it.p[it.cls] * 100).toFixed(1) + "%  ·  " + (it.ms / 1000).toFixed(2) + " s</span>";
     var html = "";
     for (var i = 0; i < 3; i++) {
-      html += '<div class="bar' + (i === it.cls ? " top" : "") + '"><div class="row"><span>' + SITE.cname(i) + '</span><span>' + (it.p[i] * 100).toFixed(1) + '%</span></div>' +
-        '<div class="track"><div class="fill" style="width:' + (it.p[i] * 100).toFixed(1) + '%"></div></div></div>';
-    }
-    if (it.truth !== undefined && it.truth !== null) {
-      html += '<p class="muted" style="font-size:12px;margin:2px 0 0">' + SITE.t("trueLbl") + ": " + SITE.cname(it.truth) + " · " +
-        (it.truth === it.cls ? SITE.t("correct") : SITE.t("wrong")) + "</p>";
+      html += '<div class="bar' + (i === it.cls ? " top" : "") + '">' +
+        '<span class="k">' + SITE.cname(i) + '</span>' +
+        '<span class="track"><span class="fill" style="width:' + (it.p[i] * 100).toFixed(1) + '%"></span></span>' +
+        '<span class="v">' + (it.p[i] * 100).toFixed(1) + '%</span></div>';
     }
     e.bars.innerHTML = html;
+    if (it.truth !== undefined && it.truth !== null) {
+      var tr = el("p", "truth");
+      tr.textContent = SITE.t("true_lbl") + ": " + SITE.cname(it.truth);
+      e.bars.appendChild(tr);
+    }
+    if (low) {
+      var un = el("p", "truth warn");
+      un.textContent = SITE.t("uncertain_hint");
+      e.bars.appendChild(un);
+    }
     drawPair(it.gray, it.cam, e.cvIn, e.cvOut);
   }
 
   function updateCounts() {
-    var done = items.filter(function (i) { return i.status === "done"; });
-    var abn = done.filter(function (i) { return i.cls !== 0; }).length;
-    var txt = SITE.t("count") + ": " + SITE.fmt(items.length);
-    if (done.length) txt += " · " + SITE.t("analysed") + ": " + SITE.fmt(done.length) + " · " + SITE.t("flagged") + ": " + SITE.fmt(abn);
-    document.getElementById("queueCount").textContent = txt;
-    document.getElementById("empty").style.display = items.length ? "none" : "block";
-  }
-
-  function render() {
-    var q = document.getElementById("queue");
-    items.forEach(function (it) {
-      if (!it.el) q.appendChild(card(it));
-      paint(it);
-    });
-    updateCounts();
+    var bar = document.getElementById("listbar");
+    document.getElementById("count").textContent = SITE.t("count_lbl") + ": " + SITE.fmt(items.length);
+    bar.className = items.length ? "listbar show" : "listbar";
   }
 
   function removeItem(id) {
@@ -165,14 +164,13 @@
     var img = new Image();
     img.onload = function () {
       it.img = img;
-      var q = document.getElementById("queue");
-      q.appendChild(card(it));
+      document.getElementById("queue").appendChild(card(it));
       paint(it); updateCounts(); processQueue();
     };
     img.onerror = function () {
       it.status = "error";
-      var q = document.getElementById("queue");
-      q.appendChild(card(it)); paint(it); updateCounts();
+      document.getElementById("queue").appendChild(card(it));
+      paint(it); updateCounts();
     };
     img.src = src;
   }
@@ -188,12 +186,15 @@
   function renderSamples() {
     var box = document.getElementById("samples");
     box.innerHTML = "";
+    var lbl = el("span", "lbl");
+    lbl.textContent = SITE.t("samples_lbl");
+    box.appendChild(lbl);
     GALLERY.forEach(function (item, k) {
       var b = document.createElement("button");
       b.title = SITE.cname(item.true);
-      b.innerHTML = '<img src="' + item.img + '" alt="test-set example">';
+      b.innerHTML = '<img src="' + item.img + '" alt="">';
       b.addEventListener("click", function () {
-        addImage(item.img, SITE.t("nav_demo") + " · " + (k + 1), item.true, false);
+        addImage(item.img, "sample-" + (k + 1 < 10 ? "0" : "") + (k + 1) + ".png", item.true, false);
       });
       box.appendChild(b);
     });
@@ -220,7 +221,7 @@
     var qs = new URLSearchParams(location.search);
     if (qs.get("demo") !== null && GALLERY[+qs.get("demo")]) {
       var g = GALLERY[+qs.get("demo")];
-      addImage(g.img, SITE.t("nav_demo") + " · " + (+qs.get("demo") + 1), g.true, false);
+      addImage(g.img, "sample-" + (+qs.get("demo") + 1) + ".png", g.true, false);
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
