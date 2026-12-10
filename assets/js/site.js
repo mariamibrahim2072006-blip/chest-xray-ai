@@ -67,6 +67,10 @@
       gal_title: "أمثلة من مجموعة الاختبار", gal_hint: "اضغط على أي صورة تشوف خريطة الانتباه بتاعتها (Grad-CAM).",
       precision: "Precision", recall: "Recall", f1: "F1", support: "عدد الصور", auc: "AUC",
       run_title: "التشغيل اللي أنتج الأرقام دي",
+      read_title: "إزاي تقرا الرقم ده",
+      read_body: "الدقة 78.3% محسوبة على تقسيم على مستوى المريض: كل مريض في مجموعة واحدة بس، ومفيش مريض ظاهر في التدريب والاختبار مع بعض. التقسيم العشوائي على مستوى الصورة بيخلي نفس المريض يظهر في الناحيتين، فبيرفع الرقم من غير ما يبقى الموديل أحسن فعلاً. الرقم ده أدق وأصعب من رقم تقسيم عشوائي، ومش دليل إن الموديل بقى أحسن من نسخة قديمة اتقاست بطريقة تانية. النسخة المضغوطة اللي بتشتغل في المتصفح بتسجل 78.0% على نفس 673 صورة.",
+      credit_title: "مصدر الصور والترخيص",
+      credit_body: "الصور من داتا سيت Chest X-Ray Images (Pneumonia) لـ Kermany وزملائه، منشورة على Mendeley Data برقم DOI {{doi}} وبرخصة CC BY 4.0، عن طريق النسخة المتوازنة ثلاثية الفئات {{hf}} (برضه CC BY 4.0). الصور اتعدلت هنا: تحويل لرمادي، قص وتكبير إلى 128×128، وخريطة انتباه (CAM) متحسبة على الصورة.",
       err_analysis: "تحليل الأخطاء", err_hint: "أكتر خلط بيحصل بين الالتهاب الفيروسي والبكتيري، وده متوقع لأن الصورتين متشابهين في الأشعة العادية.",
       class_tbl: "الفئة"
     },
@@ -127,11 +131,23 @@
       gal_title: "Examples from the test set", gal_hint: "Click an image to see its Grad-CAM attention map.",
       precision: "Precision", recall: "Recall", f1: "F1", support: "Support", auc: "AUC",
       run_title: "The run behind these numbers",
+      read_title: "How to read this number",
+      read_body: "The 78.3% is measured on a patient-level split: every patient sits in exactly one split, so no patient appears in both training and test. A random image-level split would put the same patient on both sides and raise the number without the model being any better. This figure is the stricter and harder one, and it is not evidence that the model beats an earlier version measured a different way. The quantised copy that runs in the browser scores 78.0% on the same 673 images.",
+      credit_title: "Image source and licence",
+      credit_body: "The images come from the Chest X-Ray Images (Pneumonia) dataset by Kermany et al., published on Mendeley Data under DOI {{doi}} with a CC BY 4.0 licence, via the balanced three-class copy {{hf}} (also CC BY 4.0). The images are adapted here: converted to grayscale, letterboxed to 128×128, with a CAM attention map computed over them.",
       err_analysis: "Error analysis", err_hint: "The most frequent confusion is between viral and bacterial pneumonia, which is expected because the two look alike on a plain chest X-ray.",
       class_tbl: "Class"
     }
   };
   var lang = "ar";
+  var DOI = "10.17632/rscbjbr9sj.3";
+  var HF = "opencampus/chest-xray-pneumonia-3class-balanced";
+  function creditHTML() {
+    var body = t("credit_body")
+      .replace("{{doi}}", '<a href="https://doi.org/' + DOI + '" target="_blank" rel="noopener">' + DOI + "</a>")
+      .replace("{{hf}}", '<a href="https://huggingface.co/datasets/' + HF + '" target="_blank" rel="noopener">' + HF + "</a>");
+    return '<b>' + t("credit_title") + ":</b> " + body;
+  }
   var listeners = [];
   function t(k) { return (I18N[lang] && I18N[lang][k]) || k; }
   function cname(i) { return CLASSNAME[lang][CLS[i]]; }
@@ -143,6 +159,9 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
       if (I18N[lang][k]) el.textContent = I18N[lang][k];
+    });
+    document.querySelectorAll("[data-credit]").forEach(function (el) {
+      el.innerHTML = creditHTML();
     });
     var lb = document.getElementById("langLabel");
     if (lb) lb.textContent = lang === "ar" ? "English" : "العربية";

@@ -44,6 +44,28 @@ This project splits by patient: 3121 training images, 673 validation, 673 test,
 with **zero** patients shared between splits. The test number is therefore lower than an
 image-level split would produce, and it is the one we can defend.
 
+**How to read the headline number.** 78.3% is a patient-level result: it is the stricter,
+harder measurement, and it is not evidence that this model beats an earlier version of the
+project that was measured on an image-level split. The quantised copy that runs in the browser
+scores 78.0% on the same 673 images.
+
+## Data source and licence
+
+- **Original dataset:** Kermany J. et al., *Large Dataset of Labeled Optical Coherence Tomography
+  (OCT) and Chest X-Ray Images*, Mendeley Data, DOI [10.17632/rscbjbr9sj.3](https://doi.org/10.17632/rscbjbr9sj.3),
+  licence **CC BY 4.0** (verified through the DataCite record for that DOI).
+- **The copy used here:** [`opencampus/chest-xray-pneumonia-3class-balanced`](https://huggingface.co/datasets/opencampus/chest-xray-pneumonia-3class-balanced)
+  on Hugging Face, itself **CC BY 4.0**, derived from the Kaggle mirror
+  `paultimothymooney/chest-xray-pneumonia` of the dataset above.
+- **Changes made:** images converted to grayscale, letterboxed to 128x128 and normalised for
+  training; the nine example images on the results page and the samples on the demo page are
+  adapted further by resizing to 224x224 and adding a computed CAM attention map.
+- **Attribution:** the dataset credit and licence are shown on the site itself, under the example
+  gallery on `results.html` and under the samples on `demo.html`. The adapted example images are
+  redistributed under the same CC BY 4.0 terms with that attribution.
+
+If you reuse this repository, keep the attribution above with the images.
+
 ## Training
 
 - 347,451 parameters, 5 conv blocks (24/48/96/128/160 channels), input 128x128 grayscale.
