@@ -68,6 +68,11 @@
   };
 
   function T(k) { var d = TXT[SITE.lang()]; return d[k] || TXT.en[k]; }
+  var LBL = {
+    ar: { opt: "المُحسِّن", lr: "معدل التعلّم", wd: "وزن التناقص", bs: "حجم الدفعة", ep: "الحقبات", seed: "البذرة", input: "المدخل", params: "عدد المعاملات" },
+    en: { opt: "Optimiser", lr: "Learning rate", wd: "Weight decay", bs: "Batch size", ep: "Epochs", seed: "Seed", input: "Input", params: "Parameters" }
+  };
+  function L(k) { return (LBL[SITE.lang()] || LBL.en)[k]; }
   function fill(tpl) {
     return String(tpl).replace(/\{\{(\w+)\}\}/g, function (_, k) {
       var v = window.__FILL && window.__FILL[k];
@@ -107,9 +112,9 @@
     steps($("browserBody"), [T("b1"), T("b2"), T("b3"), T("b4")]);
     steps($("limitsBody"), [T("l1"), T("l2"), T("l3"), T("l4")]);
     kv($("trainKv"), [
-      ["Optimiser", "AdamW"], ["Learning rate", R.lr || ""], ["Weight decay", R.wd || ""],
-      ["Batch size", esc(R.batch || "")], ["Epochs", esc(R.epochs || "")], ["Seed", esc(R.seed || "")],
-      ["Input", "128×128 × 1"], ["Parameters", esc(R.params || "")]
+      [L("opt"), "AdamW"], [L("lr"), R.lr || ""], [L("wd"), R.wd || ""],
+      [L("bs"), esc(R.batch || "")], [L("ep"), esc(R.epochs || "")], [L("seed"), esc(R.seed || "")],
+      [L("input"), "1 × 128 × 128"], [L("params"), esc(R.params || "")]
     ]);
     kv($("browserKv"), [
       [T("bk1"), esc(f.test)], [T("bk2"), esc(f.floatacc)], [T("bk3"), esc(f.int8acc)], [T("bk4"), esc(f.filesize)]
