@@ -73,7 +73,7 @@ augmentation in `training_train.py`, seed 42, evaluated on the same 673 test ima
 | run | parameters | accuracy | macro F1 |
 |---|---|---|---|
 | `base_small` | 23,376 | 74.44% | 0.7389 |
-| `ccs_v2r` | 347,448 | 80.39% | 0.7979 |
+| `ccs_v2r` | 347,451 | 78.31% | 0.7727 |
 | `deep6` | 624,024 | 77.71% | 0.7727 |
 
 Reproduce (each run is resumable; the second argument is the split, the third the epoch count):
