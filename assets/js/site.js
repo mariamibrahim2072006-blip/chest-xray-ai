@@ -49,7 +49,8 @@
       k_ep: "الحقبات", k_seed: "البذرة", k_input: "المدخل", k_params: "المعاملات",
       bk1: "صور الاختبار", bk2: "دقة float", bk3: "دقة int8", bk4: "حجم الأوزان",
       /* credit */
-      credits_link: "مصدر الصور والترخيص", credits_title: "مصدر الصور والترخيص"
+      credits_link: "مصدر الصور والترخيص", credits_title: "مصدر الصور والترخيص",
+      nav_eval: "التقييم", nav_ethics: "الأخلاقيات"
     },
     en: {
       brand: "Chest X-ray",
@@ -90,7 +91,8 @@
       k_opt: "Optimiser", k_lr: "Learning rate", k_wd: "Weight decay", k_bs: "Batch size",
       k_ep: "Epochs", k_seed: "Seed", k_input: "Input", k_params: "Parameters",
       bk1: "Test images", bk2: "float accuracy", bk3: "int8 accuracy", bk4: "Weights file",
-      credits_link: "Image credits and licence", credits_title: "Image credits and licence"
+      credits_link: "Image credits and licence", credits_title: "Image credits and licence",
+      nav_eval: "Evaluation", nav_ethics: "Ethics"
     }
   };
   var lang = "ar";
@@ -115,7 +117,18 @@
     try { localStorage.setItem("ccs_lang", l); } catch (e) { }
     apply();
   }
+  function navScroll() {
+    var hdr = document.querySelector(".hdr"); if (!hdr) return;
+    var last = window.scrollY;
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY;
+      if (y > last && y > 120) hdr.classList.add("hide");
+      else if (y < last - 4) hdr.classList.remove("hide");
+      last = y;
+    }, { passive: true });
+  }
   function init() {
+    navScroll();
     var qs = new URLSearchParams(location.search);
     var stored = null;
     try { stored = localStorage.getItem("ccs_lang"); } catch (e) { }
