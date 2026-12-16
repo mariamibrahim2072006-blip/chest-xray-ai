@@ -1,7 +1,9 @@
 :root{
   --bg:#ffffff;
   --ink:#0e1726;
-  --ink-2:#4b5563;
+  --ink-2:#3c4a58;
+  --ink-3:#6d7885;
+  --gold:#a8854f;
   --line:#e2e6ec;
   --line-2:#f1f3f6;
   --fill:#f7f8fa;
@@ -9,21 +11,23 @@
   --accent-2:#0b5751;
   --accent-soft:#edf6f5;
   --bad:#a01d1d;
-  --r:10px;
+  --r:12px;
+  --r-lg:14px;
+  --shadow:0 1px 2px rgba(14,23,38,.04),0 10px 30px -18px rgba(14,23,38,.25);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg);color:var(--ink);
   font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
 }
 html[dir="rtl"] body{font-family:"Cairo","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif}
 img{max-width:100%}
 button{font:inherit;color:inherit}
 a{color:var(--accent-2)}
 .page{max-width:1040px;margin:0 auto;padding:26px 24px 56px}
-h1{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 0 18px}
+h1{font-size:23px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;line-height:1.35}
 
 /* ---------- drop zone ---------- */
 .drop{
