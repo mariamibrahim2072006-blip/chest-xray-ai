@@ -5,8 +5,9 @@ bilingual Arabic + English site whose model runs entirely in the browser.
 
 **Live site: https://mariamibrahim2072006-blip.github.io/chest-xray-ai/**
 
-Pages: `index.html` (the tool), `results.html` (evaluation and model comparison),
-`model.html` (specification), `credits.html` (image source and licence, also in `CREDITS.md`).
+Pages: `index.html` (the tool), `results.html` (model comparison), `evaluation.html` (full
+evaluation), `ethics.html` (ethics and limits), `model.html` (specification), `credits.html`
+(image source and licence, also in `CREDITS.md`).
 
 ## Results — run `ccs_v2`, measured on a held-out test set
 
@@ -96,6 +97,52 @@ On the 673 test images the model then answers **473** of them (70.3%) at **86.3%
 declines **200** (29.7%). Measured with the exact int8 weights in `assets/js/model-data.js`.
 
 
+## Fourth model — transfer learning (added Dec 2026)
+
+A fourth run was trained to give the project a genuinely new part: **MobileNetV3-Small,
+ImageNet-pretrained, fine-tuned end to end**. Same protocol as the three runs above: patient
+split (3121/673/673), 12 epochs, the same augmentation, seed 42, evaluated on the same 673 test
+images. Input is the same 128x128 grayscale, repeated to three channels for the pretrained stem.
+
+| run | parameters | accuracy | macro F1 | viral recall |
+|---|---|---|---|---|
+| `tl_mnv3` (transfer learning) | 1,520,931 | 80.83% | 0.8056 | 69.4% |
+
+Per class on the 673 test images: normal P/R/F1 .905/.982/.942, bacterial .757/.750/.753,
+viral .750/.694/.721. ROC AUC one-vs-rest 0.990 / 0.888 / 0.873. ECE 0.083.
+
+Confusion matrix (rows = true, columns = predicted):
+
+|  | Normal | Bacterial | Viral |
+|---|---|---|---|
+| Normal | 220 | 0 | 4 |
+| Bacterial | 6 | 165 | 49 |
+| Viral | 17 | 53 | 159 |
+
+The confidence threshold for this model, picked on the validation split by the same rule
+(lowest threshold at 90% accuracy on what it answers), is **0.90**: it answers 441 of the 673
+test images (65.5%) at 90.25% accuracy.
+
+Reproduce:
+
+```
+python3 training_tl.py 12 95          # resumable, time-budgeted, writes work/runs/tl_mnv3s
+python3 evaluation.py                 # every number on the evaluation page
+```
+
+This model is evaluated offline and is not shipped to the browser: its residual/depthwise
+structure is far heavier than the folded int8 convolutions the demo runs.
+
+## Evaluation page (added Dec 2026)
+
+`evaluation.html` carries the full evaluation of the two models that can be measured per image:
+the browser model (re-measured from the shipped int8 weights) and the transfer-learning model.
+Four confusion matrices for all four runs, ROC per class for both, calibration reliability
+charts with ECE, the threshold coverage/accuracy curve and the fourth model's training curve.
+Every figure comes from `evaluation.py`; `assets/js/eval-data.js` is its output.
+
+`ethics.html` states the project's limits, the dataset licence and the bias notes.
+
 ## Training
 
 - 347,451 parameters, 5 conv blocks (24/48/96/128/160 channels), input 128x128 grayscale.
@@ -119,6 +166,9 @@ declines **200** (29.7%). Measured with the exact int8 weights in `assets/js/mod
 - `training_netdef.py` — the network.
 - `training_train.py` — resumable training (augmentation, cosine schedule, best-checkpoint selection).
 - `training_export.py` — test evaluation, BatchNorm folding, int8 export, gallery, metrics files.
+- `training_tl.py` — the fourth model (transfer learning), resumable.
+- `evaluation.py` — confusion matrices, ROC, calibration and threshold data for both models.
+- `evaluation.html`, `ethics.html` — the evaluation and ethics pages.
 
 ## How the model runs in the browser
 
